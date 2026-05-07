@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم — متجر BEST</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0c12;
+  --surface:#12151f;
+  --surface2:#1a1e2e;
+  --surface3:#222740;
+  --border:#2a2f4a;
+  --accent:#4f6ef7;
+  --accent2:#7c3aed;
+  --accent-glow:rgba(79,110,247,0.25);
+  --danger:#ef4444;
+  --success:#22c55e;
+  --warn:#f59e0b;
+  --text:#e8eaf6;
+  --text2:#8892b0;
+  --text3:#4a5680;
+  --card-shadow:0 4px 24px rgba(0,0,0,0.5);
+}
+body{background:var(--bg);font-family:'Cairo',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ══ LOGIN PAGE ══ */
+#loginPage{display:flex;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(79,110,247,0.15) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(124,58,237,0.1) 0%,transparent 60%);pointer-events:none}
+.login-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none}
+.login-card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2.5rem 2.2rem 2.2rem;width:100%;max-width:400px;box-shadow:0 0 0 1px rgba(79,110,247,0.1),0 32px 64px rgba(0,0,0,0.6);animation:fadeUp 0.5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.login-logo-icon{width:46px;height:46px;background:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.login-logo-text{font-size:20px;font-weight:800;color:var(--text)}
+.login-logo-text span{color:var(--accent)}
+.login-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,110,247,0.12);border:1px solid rgba(79,110,247,0.25);color:var(--accent);font-size:11px;font-weight:700;border-radius:20px;padding:4px 12px;margin-bottom:1.4rem;letter-spacing:0.05em;text-transform:uppercase}
+.login-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--text2);margin-bottom:2rem;line-height:1.7}
+.field{margin-bottom:16px}
+.field label{font-size:12px;font-weight:700;color:var(--text2);display:block;margin-bottom:7px;letter-spacing:0.03em;text-transform:uppercase}
+.field input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--text);outline:none;transition:all 0.2s;direction:ltr;text-align:left}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.field input::placeholder{color:var(--text3)}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:13px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;color:#fff;cursor:pointer;transition:all 0.2s;margin-top:4px;position:relative;overflow:hidden}
+.login-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);opacity:0;transition:opacity 0.2s}
+.login-btn:hover::before{opacity:1}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,110,247,0.4)}
+.login-btn:active{transform:none}
+.login-error{font-size:12px;color:var(--danger);margin-top:8px;min-height:18px;text-align:center}
+.login-hint{font-size:12px;color:var(--text3);text-align:center;margin-top:16px;line-height:1.7;border-top:1px solid var(--border);padding-top:16px}
+.login-hint code{background:var(--surface3);color:var(--accent);padding:2px 6px;border-radius:4px;font-size:11px}
+
+/* ══ ADMIN LAYOUT ══ */
+#adminPage{display:none;min-height:100vh}
+.admin-layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+@media(max-width:900px){.admin-layout{grid-template-columns:1fr}}
+
+/* SIDEBAR */
+.sidebar{background:var(--surface);border-left:1px solid var(--border);padding:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+@media(max-width:900px){.sidebar{display:none}}
+.sidebar-header{padding:1.4rem 1.2rem 1rem;border-bottom:1px solid var(--border)}
+.sidebar-logo{display:flex;align-items:center;gap:10px}
+.sidebar-logo-icon{width:38px;height:38px;background:#000;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);flex-shrink:0}
+.sidebar-logo-text{font-size:15px;font-weight:800}
+.sidebar-logo-text span{color:var(--accent)}
+.sidebar-nav{padding:1rem 0.8rem;flex:1}
+.nav-section-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;padding:0 0.6rem;margin-bottom:6px;margin-top:14px}
+.nav-section-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:all 0.15s;margin-bottom:2px}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(79,110,247,0.2),rgba(124,58,237,0.1));color:var(--accent);border:1px solid rgba(79,110,247,0.2)}
+.nav-item-icon{font-size:16px;width:24px;text-align:center;flex-shrink:0}
+.nav-item-badge{margin-right:auto;background:var(--accent);color:#fff;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:700}
+.sidebar-footer{padding:1rem;border-top:1px solid var(--border)}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface2)}
+.sidebar-user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.sidebar-user-name{font-size:13px;font-weight:700}
+.sidebar-user-role{font-size:11px;color:var(--text3)}
+.logout-btn{display:flex;align-items:center;gap:6px;width:100%;background:none;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;color:var(--danger);cursor:pointer;margin-top:8px;transition:all 0.15s}
+.logout-btn:hover{background:rgba(239,68,68,0.08);border-color:var(--danger)}
+
+/* MAIN CONTENT */
+.main-content{padding:0;overflow:hidden}
+.topbar-admin{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;gap:12px}
+.topbar-admin-title{font-size:16px;font-weight:800}
+.topbar-admin-actions{display:flex;align-items:center;gap:8px}
+.topbar-mobile-menu{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--text);font-size:18px}
+@media(max-width:900px){.topbar-mobile-menu{display:block}}
+.content-area{padding:1.5rem}
+
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:1.8rem}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.1rem;position:relative;overflow:hidden;transition:border-color 0.2s}
+.stat-card:hover{border-color:var(--accent)}
+.stat-card-glow{position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:0.15;pointer-events:none}
+.stat-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px}
+.stat-value{font-size:26px;font-weight:800;line-height:1}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:5px}
+.stat-icon{font-size:20px;margin-bottom:8px}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:10px}
+.section-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.section-title span{color:var(--accent)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:10px;padding:9px 16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,110,247,0.35)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface3);border-color:var(--accent)}
+.btn-danger{background:rgba(239,68,68,0.12);color:var(--danger);border:1px solid rgba(239,68,68,0.2)}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+.btn-success{background:rgba(34,197,94,0.12);color:var(--success);border:1px solid rgba(34,197,94,0.2)}
+.btn-success:hover{background:rgba(34,197,94,0.2)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.btn-xs{padding:4px 8px;font-size:11px;border-radius:6px}
+
+/* SEARCH & FILTERS */
+.search-bar{display:flex;gap:10px;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-input-wrap{flex:1;min-width:200px;position:relative}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+.search-input-field{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:9px 38px 9px 14px;font-family:'Cairo',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s}
+.search-input-field:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-input-field::placeholder{color:var(--text3)}
+
+/* PRODUCTS TABLE */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--surface2);border-bottom:1px solid var(--border)}
+th{padding:11px 14px;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;text-align:right}
+th:last-child{text-align:left}
+tbody tr{border-bottom:1px solid rgba(42,47,74,0.5);transition:background 0.15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td{padding:12px 14px;font-size:13px;vertical-align:middle}
+.prod-title-cell{font-weight:700;color:var(--text);white-space:nowrap}
+.prod-year-badge{display:inline-flex;align-items:center;background:rgba(79,110,247,0.12);color:var(--accent);border:1px solid rgba(79,110,247,0.2);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+.price-cell{font-weight:700;color:#22c55e;white-space:nowrap}
+.price-old-cell{font-size:11px;color:var(--text3);text-decoration:line-through}
+.stock-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700}
+.stock-ok{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.2)}
+.stock-low{background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.2)}
+.stock-out{background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
+.actions-cell{display:flex;gap:6px;align-items:center;justify-content:flex-start}
+.desc-preview{font-size:11px;color:var(--text2);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* MODAL */
+.modal-overlay-admin{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal-overlay-admin.open{display:flex}
+.admin-modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;animation:fadeUp 0.25s ease;box-shadow:0 0 0 1px rgba(79,110,247,0.1),0 32px 64px rgba(0,0,0,0.7)}
+.admin-modal-header{padding:1.3rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1}
+.admin-modal-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.modal-close-btn{background:var(--surface2);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.modal-close-btn:hover{background:var(--surface3);color:var(--text)}
+.admin-modal-body{padding:1.4rem}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field.full{grid-column:1/-1}
+.form-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase}
+.form-input{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--text);outline:none;transition:all 0.2s;direction:rtl}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-input::placeholder{color:var(--text3)}
+.form-input[type="number"]{direction:ltr;text-align:left}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.7}
+.form-error{font-size:11px;color:var(--danger);margin-top:4px}
+.form-actions{display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--text3)}
+.empty-state-icon{font-size:48px;margin-bottom:12px;opacity:0.5}
+.empty-state-text{font-size:14px;color:var(--text2)}
+
+/* TOAST */
+.admin-toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:11px 24px;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;transition:transform 0.3s;z-index:9999;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.admin-toast.show{transform:translateX(-50%) translateY(0)}
+.admin-toast.success{border-color:rgba(34,197,94,0.4);color:var(--success)}
+.admin-toast.error{border-color:rgba(239,68,68,0.4);color:var(--danger)}
+
+/* CONFIRM MODAL */
+.confirm-modal{max-width:380px;text-align:center}
+.confirm-icon{font-size:40px;margin-bottom:12px}
+.confirm-title{font-size:17px;font-weight:800;margin-bottom:8px}
+.confirm-sub{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* PILL TAB */
+.pill-tabs{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px;width:fit-content}
+.pill-tab{padding:7px 18px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;color:var(--text2);transition:all 0.15s;border:none;font-family:'Cairo',sans-serif;background:none}
+.pill-tab.active{background:var(--surface3);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,0.3)}
+
+/* INLINE EDIT INDICATOR */
+.saved-indicator{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--success);opacity:0;transition:opacity 0.3s}
+.saved-indicator.show{opacity:1}
+
+/* SCROLL */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+</style>
+</head>
+<body>
+
+<!-- ════════ LOGIN ════════ -->
+<div id="loginPage">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg width="24" height="24" viewBox="0 0 1200 1227" fill="none"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.163 519.284ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.828Z" fill="white"/></svg>
+      </div>
+      <div class="login-logo-text">متجر <span>BEST</span></div>
+    </div>
+    <div class="login-badge">🔐 Admin Panel</div>
+    <div class="login-title">تسجيل دخول المدير</div>
+    <div class="login-sub">لوحة التحكم الخاصة بإدارة المتجر ومنتجاته</div>
+    <div class="field">
+      <label>اسم المستخدم</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="off" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPass" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <div class="login-error" id="loginErr"></div>
+    <button class="login-btn" onclick="doAdminLogin()">🚀 دخول للوحة التحكم</button>
+    <div class="login-hint">البيانات الافتراضية:<br>المستخدم: <code>admin</code> — كلمة المرور: <code>admin123</code></div>
+  </div>
+</div>
+
+<!-- ════════ ADMIN ════════ -->
+<div id="adminPage">
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <svg width="20" height="20" viewBox="0 0 1200 1227" fill="none"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.163 519.284ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.828Z" fill="white"/></svg>
+          </div>
+          <div class="sidebar-logo-text">متجر <span>BEST</span></div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">الإدارة</div>
+        <div class="nav-item active" id="nav-products" onclick="switchView('products')">
+          <span class="nav-item-icon">📦</span>
+          <span>المنتجات</span>
+          <span class="nav-item-badge" id="navProductCount">0</span>
+        </div>
+        <div class="nav-item" id="nav-add" onclick="openAddModal()">
+          <span class="nav-item-icon">➕</span>
+          <span>إضافة منتج</span>
+        </div>
+        <div class="nav-section-label">النظام</div>
+        <div class="nav-item" onclick="openStoreLink()">
+          <span class="nav-item-icon">🛍️</span>
+          <span>فتح المتجر</span>
+        </div>
+        <div class="nav-item" onclick="resetToDefaults()">
+          <span class="nav-item-icon">🔄</span>
+          <span>إعادة الضبط</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">A</div>
+          <div>
+            <div class="sidebar-user-name">Admin</div>
+            <div class="sidebar-user-role">مدير المتجر</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="adminLogout()">🚪 تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <div class="topbar-admin">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="topbar-mobile-menu" onclick="toggleMobileSidebar()">☰</button>
+          <div class="topbar-admin-title" id="topbarTitle">📦 إدارة المنتجات</div>
+        </div>
+        <div class="topbar-admin-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">
+            <span>➕</span> إضافة منتج
+          </button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <!-- STATS -->
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <!-- PRODUCTS VIEW -->
+        <div id="view-products">
+          <div class="section-header">
+            <div class="section-title">📦 جميع المنتجات <span id="prodCountLabel">0</span></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <div class="pill-tabs">
+                <button class="pill-tab active" onclick="filterProducts('all',this)">الكل</button>
+                <button class="pill-tab" onclick="filterProducts('active',this)">متاح</button>
+                <button class="pill-tab" onclick="filterProducts('out',this)">نفذ</button>
+              </div>
+            </div>
+          </div>
+          <div class="search-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input class="search-input-field" id="prodSearch" placeholder="ابحث عن منتج..." oninput="renderProductsTable()">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>المنتج</th>
+                    <th>الوصف</th>
+                    <th>السنة</th>
+                    <th>السعر الجديد</th>
+                    <th>السعر القديم</th>
+                    <th>المخزون</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay-admin" id="productModal" onclick="closeModalOutside(event,'productModal')">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <div class="admin-modal-title" id="productModalTitle">➕ إضافة منتج جديد</div>
+      <button class="modal-close-btn" onclick="closeProductModal()">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label class="form-label">اسم المنتج *</label>
+          <input class="form-input" id="pTitle" placeholder="مثال: حساب X | 2009" maxlength="80">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">العنوان الفرعي</label>
+          <input class="form-input" id="pSub" placeholder="مثال: تاريخ الإنشاء: 2009" maxlength="100">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">الوصف التفصيلي *</label>
+          <textarea class="form-input form-textarea" id="pDesc" placeholder="أدخل وصفاً تفصيلياً للمنتج يظهر عند فتح صفحة المنتج..."></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">السنة</label>
+          <input class="form-input" id="pYear" type="number" min="2000" max="2030" placeholder="2009">
+        </div>
+        <div class="form-field">
+          <label class="form-label">المخزون (الكمية)</label>
+          <input class="form-input" id="pStock" type="number" min="0" placeholder="0 = نفذت الكمية">
+        </div>
+        <div class="form-field">
+          <label class="form-label">السعر الجديد (﷼) *</label>
+          <input class="form-input" id="pPriceNew" type="number" min="0" step="0.01" placeholder="12.99">
+        </div>
+        <div class="form-field">
+          <label class="form-label">السعر القديم (﷼)</label>
+          <input class="form-input" id="pPriceOld" type="number" min="0" step="0.01" placeholder="49.99">
+        </div>
+      </div>
+      <div class="form-error" id="productFormError"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="productSaveBtn" onclick="saveProduct()">💾 حفظ المنتج</button>
+        <button class="btn btn-secondary" onclick="closeProductModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="modal-overlay-admin" id="confirmModal">
+  <div class="admin-modal confirm-modal">
+    <div class="admin-modal-header">
+      <div class="admin-modal-title">تأكيد الحذف</div>
+      <button class="modal-close-btn" onclick="closeConfirmModal()">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-title">هل تريد حذف هذا المنتج؟</div>
+      <div class="confirm-sub" id="confirmSub">سيتم حذف المنتج نهائياً ولا يمكن التراجع عن هذا الإجراء.</div>
+      <div class="form-actions" style="justify-content:center">
+        <button class="btn btn-danger" id="confirmDeleteBtn" onclick="executeDelete()">🗑️ حذف نهائياً</button>
+        <button class="btn btn-secondary" onclick="closeConfirmModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script>
+// ══════════════════════════════
+// CONSTANTS
+// ══════════════════════════════
+const STORE_KEY = 'bestStoreProducts';
+const ADMIN_CREDS = { user: 'admin', pass: 'admin123' };
+
+const DEFAULT_PRODUCTS = [
+  {id:1,year:2006,title:'حساب X | 2006',sub:'تاريخ الإنشاء: 2006',description:'حساب قديم نادر من عام 2006، مسجل منذ البداية على منصة تويتر (X). يتمتع بتاريخ طويل وموثوقية عالية.',priceOld:80,priceNew:29.99,stock:15},
+  {id:2,year:2007,title:'حساب X | 2007',sub:'تاريخ الإنشاء: 2007',description:'حساب نادر من عام 2007، من أقدم الحسابات المتاحة. مناسب لمن يبحث عن حساب بتاريخ إنشاء مبكر.',priceOld:70,priceNew:24.99,stock:8},
+  {id:3,year:2008,title:'حساب X | 2008',sub:'تاريخ الإنشاء: 2008',description:'حساب من عام 2008 بمزايا جيدة. تاريخ إنشاء قديم يمنحك مصداقية عالية على المنصة.',priceOld:60,priceNew:19.99,stock:20},
+  {id:4,year:2009,title:'حساب X | 2009',sub:'تاريخ الإنشاء: 2009',description:'حساب من عام 2009. الطلب عليه مرتفع لتوازن بين العمر والسعر المناسب.',priceOld:49,priceNew:12.99,stock:5},
+  {id:5,year:2010,title:'حساب X | 2010',sub:'تاريخ الإنشاء: 2010',description:'حساب 2010 بجودة ممتازة. يناسب من يبحث عن حساب متوسط العمر بسعر معقول.',priceOld:35,priceNew:15.99,stock:30},
+  {id:6,year:2011,title:'حساب X | 2011',sub:'تاريخ الإنشاء: 2011',description:'حساب 2011، خيار رائع للميزانية المتوسطة مع مزايا حساب قديم.',priceOld:30,priceNew:17.00,stock:25},
+  {id:7,year:2012,title:'حساب X | 2012',sub:'تاريخ الإنشاء: 2012',description:'حساب 2012 نظيف وجاهز للاستخدام فوراً. الأكثر مبيعاً في الفئة المتوسطة.',priceOld:25,priceNew:14.00,stock:40},
+  {id:8,year:2013,title:'حساب X | 2013',sub:'تاريخ الإنشاء: 2013',description:'حساب 2013 نشط ومضمون. يأتي مع ضمان الجودة وإمكانية الاستبدال.',priceOld:22,priceNew:12.00,stock:35},
+  {id:9,year:2014,title:'حساب X | 2014',sub:'تاريخ الإنشاء: 2014',description:'حساب 2014 بسعر مميز. مناسب للمبتدئين في شراء الحسابات القديمة.',priceOld:20,priceNew:11.00,stock:50},
+  {id:10,year:2015,title:'حساب X | 2015',sub:'تاريخ الإنشاء: 2015',description:'حساب 2015 اقتصادي وعملي. الخيار الأمثل من حيث التوازن بين السعر والعمر.',priceOld:49,priceNew:12.99,stock:0},
+  {id:11,year:2016,title:'حساب X | 2016',sub:'تاريخ الإنشاء: 2016',description:'حساب 2016 لمن يريد البدء بميزانية محدودة. نظيف وجاهز.',priceOld:44.99,priceNew:10.99,stock:60},
+  {id:12,year:2017,title:'حساب X | 2017',sub:'تاريخ الإنشاء: 2017',description:'حساب 2017 هو الأحدث في مجموعتنا. مناسب جداً كبداية بسعر منخفض.',priceOld:30,priceNew:11.99,stock:55},
+];
+
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+let products = [];
+let editingId = null;
+let deleteId = null;
+let activeFilter = 'all';
+
+// ══════════════════════════════
+// DATA
+// ══════════════════════════════
+function loadProducts() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p) && p.length > 0) return p;
+    }
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+}
+
+function saveProductsToStorage() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(products));
+  // Dispatch event to notify store tab
+  window.dispatchEvent(new StorageEvent('storage', { key: STORE_KEY, newValue: JSON.stringify(products) }));
+}
+
+function getNextId() {
+  return products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+}
+
+// ══════════════════════════════
+// AUTH
+// ══════════════════════════════
+function doAdminLogin() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  if (!user || !pass) { err.textContent = 'الرجاء إدخال البيانات'; return; }
+  if (user === ADMIN_CREDS.user && pass === ADMIN_CREDS.pass) {
+    sessionStorage.setItem('adminAuth', '1');
+    showAdminPanel();
+  } else {
+    err.textContent = '❌ اسم المستخدم أو كلمة المرور غير صحيحة';
+    document.getElementById('loginPass').value = '';
+  }
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('adminAuth');
+  document.getElementById('adminPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginErr').textContent = '';
+}
+
+function showAdminPanel() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('adminPage').style.display = 'block';
+  products = loadProducts();
+  renderStats();
+  renderProductsTable();
+}
+
+// ══════════════════════════════
+// STATS
+// ══════════════════════════════
+function renderStats() {
+  const total = products.length;
+  const active = products.filter(p => (p.stock === undefined || p.stock === null || p.stock > 0)).length;
+  const outOfStock = products.filter(p => p.stock !== undefined && p.stock !== null && p.stock <= 0).length;
+  const avgPrice = total ? (products.reduce((s, p) => s + Number(p.priceNew), 0) / total).toFixed(2) : '0.00';
+
+  document.getElementById('navProductCount').textContent = total;
+  document.getElementById('prodCountLabel').textContent = total;
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:var(--accent)"></div>
+      <div class="stat-icon">📦</div>
+      <div class="stat-label">إجمالي المنتجات</div>
+      <div class="stat-value" style="color:var(--accent)">${total}</div>
+      <div class="stat-sub">منتج في المتجر</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:var(--success)"></div>
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">متاح للبيع</div>
+      <div class="stat-value" style="color:var(--success)">${active}</div>
+      <div class="stat-sub">منتج متاح</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:var(--danger)"></div>
+      <div class="stat-icon">❌</div>
+      <div class="stat-label">نفذت الكمية</div>
+      <div class="stat-value" style="color:var(--danger)">${outOfStock}</div>
+      <div class="stat-sub">منتج نفذ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:var(--warn)"></div>
+      <div class="stat-icon">💰</div>
+      <div class="stat-label">متوسط السعر</div>
+      <div class="stat-value" style="color:var(--warn)">${avgPrice}</div>
+      <div class="stat-sub">ريال سعودي</div>
+    </div>
+  `;
+}
+
+// ══════════════════════════════
+// PRODUCTS TABLE
+// ══════════════════════════════
+function filterProducts(f, el) {
+  activeFilter = f;
+  document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderProductsTable();
+}
+
+function renderProductsTable() {
+  const search = (document.getElementById('prodSearch')?.value || '').trim().toLowerCase();
+  let list = [...products];
+
+  if (activeFilter === 'active') list = list.filter(p => p.stock === undefined || p.stock === null || p.stock > 0);
+  if (activeFilter === 'out') list = list.filter(p => p.stock !== undefined && p.stock !== null && p.stock <= 0);
+  if (search) list = list.filter(p =>
+    p.title.toLowerCase().includes(search) ||
+    (p.description || '').toLowerCase().includes(search) ||
+    String(p.year).includes(search)
+  );
+
+  document.getElementById('prodCountLabel').textContent = list.length;
+
+  if (!list.length) {
+    document.getElementById('productsTableBody').innerHTML = `
+      <tr><td colspan="8">
+        <div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">لا توجد منتجات</div></div>
+      </td></tr>`;
+    return;
+  }
+
+  document.getElementById('productsTableBody').innerHTML = list.map((p, i) => {
+    const stockNum = (p.stock === undefined || p.stock === null) ? '∞' : p.stock;
+    let stockClass = 'stock-ok', stockLabel = `${stockNum}`;
+    if (p.stock !== undefined && p.stock !== null) {
+      if (p.stock <= 0) { stockClass = 'stock-out'; stockLabel = 'نفذت'; }
+      else if (p.stock <= 5) { stockClass = 'stock-low'; stockLabel = `${p.stock} (قليل)`; }
+    }
+    const descShort = p.description ? p.description.substring(0, 60) + (p.description.length > 60 ? '...' : '') : '—';
+    return `<tr>
+      <td style="color:var(--text3);font-size:12px">${i + 1}</td>
+      <td><div class="prod-title-cell">${p.title}</div></td>
+      <td><div class="desc-preview" title="${p.description || ''}">${descShort}</div></td>
+      <td><span class="prod-year-badge">${p.year || '—'}</span></td>
+      <td><span class="price-cell">${Number(p.priceNew).toFixed(2)} ﷼</span></td>
+      <td><span class="price-old-cell">${p.priceOld ? Number(p.priceOld).toFixed(2) + ' ﷼' : '—'}</span></td>
+      <td><span class="stock-pill ${stockClass}">${stockLabel}</span></td>
+      <td>
+        <div class="actions-cell">
+          <button class="btn btn-secondary btn-xs" onclick="openEditModal(${p.id})">✏️ تعديل</button>
+          <button class="btn btn-danger btn-xs" onclick="openDeleteConfirm(${p.id})">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// ADD / EDIT MODAL
+// ══════════════════════════════
+function openAddModal() {
+  editingId = null;
+  document.getElementById('productModalTitle').textContent = '➕ إضافة منتج جديد';
+  document.getElementById('productSaveBtn').textContent = '💾 إضافة المنتج';
+  clearProductForm();
+  document.getElementById('productModal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('productModalTitle').textContent = '✏️ تعديل المنتج';
+  document.getElementById('productSaveBtn').textContent = '💾 حفظ التغييرات';
+  document.getElementById('pTitle').value = p.title || '';
+  document.getElementById('pSub').value = p.sub || '';
+  document.getElementById('pDesc').value = p.description || '';
+  document.getElementById('pYear').value = p.year || '';
+  document.getElementById('pStock').value = p.stock !== undefined && p.stock !== null ? p.stock : '';
+  document.getElementById('pPriceNew').value = p.priceNew || '';
+  document.getElementById('pPriceOld').value = p.priceOld || '';
+  document.getElementById('productFormError').textContent = '';
+  document.getElementById('productModal').classList.add('open');
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('open');
+  editingId = null;
+}
+
+function clearProductForm() {
+  ['pTitle','pSub','pDesc','pYear','pStock','pPriceNew','pPriceOld'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('productFormError').textContent = '';
+}
+
+function saveProduct() {
+  const title = document.getElementById('pTitle').value.trim();
+  const sub = document.getElementById('pSub').value.trim();
+  const desc = document.getElementById('pDesc').value.trim();
+  const year = document.getElementById('pYear').value.trim();
+  const stockVal = document.getElementById('pStock').value.trim();
+  const priceNewVal = document.getElementById('pPriceNew').value.trim();
+  const priceOldVal = document.getElementById('pPriceOld').value.trim();
+  const err = document.getElementById('productFormError');
+
+  if (!title) { err.textContent = '⚠️ اسم المنتج مطلوب'; return; }
+  if (!desc) { err.textContent = '⚠️ الوصف مطلوب'; return; }
+  if (!priceNewVal || isNaN(Number(priceNewVal)) || Number(priceNewVal) < 0) { err.textContent = '⚠️ السعر الجديد غير صحيح'; return; }
+
+  const productData = {
+    title,
+    sub: sub || '',
+    description: desc,
+    year: year ? parseInt(year) : null,
+    stock: stockVal !== '' ? parseInt(stockVal) : null,
+    priceNew: parseFloat(priceNewVal),
+    priceOld: priceOldVal ? parseFloat(priceOldVal) : null,
+  };
+
+  if (editingId !== null) {
+    const idx = products.findIndex(p => p.id === editingId);
+    if (idx !== -1) {
+      products[idx] = { ...products[idx], ...productData };
+      showAdminToast('✅ تم تحديث المنتج بنجاح', 'success');
+    }
+  } else {
+    const newId = getNextId();
+    products.push({ id: newId, ...productData });
+    showAdminToast('✅ تم إضافة المنتج بنجاح', 'success');
+  }
+
+  saveProductsToStorage();
+  closeProductModal();
+  renderStats();
+  renderProductsTable();
+}
+
+// ══════════════════════════════
+// DELETE
+// ══════════════════════════════
+function openDeleteConfirm(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  deleteId = id;
+  document.getElementById('confirmSub').textContent = `هل تريد حذف "${p.title}" نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`;
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').classList.remove('open');
+  deleteId = null;
+}
+
+function executeDelete() {
+  if (deleteId === null) return;
+  const p = products.find(x => x.id === deleteId);
+  products = products.filter(x => x.id !== deleteId);
+  saveProductsToStorage();
+  closeConfirmModal();
+  renderStats();
+  renderProductsTable();
+  showAdminToast(`🗑️ تم حذف "${p?.title || 'المنتج'}"`, 'error');
+}
+
+// ══════════════════════════════
+// UTILITIES
+// ══════════════════════════════
+function closeModalOutside(e, id) {
+  if (e.target === document.getElementById(id)) {
+    if (id === 'productModal') closeProductModal();
+    if (id === 'confirmModal') closeConfirmModal();
+  }
+}
+
+function switchView(v) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('nav-' + v)?.classList.add('active');
+}
+
+function openStoreLink() {
+  showAdminToast('💡 افتح ملف المتجر الرئيسي في نفس المتصفح', 'success');
+}
+
+function resetToDefaults() {
+  if (confirm('⚠️ سيتم إعادة جميع المنتجات للوضع الافتراضي. هل أنت متأكد؟')) {
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    saveProductsToStorage();
+    renderStats();
+    renderProductsTable();
+    showAdminToast('🔄 تم إعادة الضبط للوضع الافتراضي', 'success');
+  }
+}
+
+function toggleMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  if (!sidebar) return;
+  const isVisible = sidebar.style.display === 'flex';
+  sidebar.style.display = isVisible ? 'none' : 'flex';
+  if (!isVisible) {
+    sidebar.style.position = 'fixed';
+    sidebar.style.top = '0';
+    sidebar.style.right = '0';
+    sidebar.style.zIndex = '500';
+    sidebar.style.height = '100vh';
+  }
+}
+
+function showAdminToast(msg, type = '') {
+  const t = document.getElementById('adminToast');
+  t.textContent = msg;
+  t.className = 'admin-toast' + (type ? ' ' + type : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+if (sessionStorage.getItem('adminAuth') === '1') {
+  showAdminPanel();
+}
+
+// Listen for Enter key on login
+document.getElementById('loginUser').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginPass').focus(); });
+</script>
+</body>
+</html>
